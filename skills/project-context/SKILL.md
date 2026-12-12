@@ -46,7 +46,7 @@ On entry or resumption, start from the brief if present. Check the latest user c
 
 Reuse the matching unfinished task or create a dated task with the core files; skip creating a new task only for a small, low-judgment change finished immediately. Add optional surfaces only for a distinct owner or reader action.
 
-One writer owns the brief and logs unless explicitly delegated. Use portable paths and no secrets. Hand off only the open issue (including its scope and next action), a pointer to the current source of truth, and the last verified result (artifact or check and remaining gap). A receiving agent reads more only as needed and returns evidence and gaps to the writer. Create a separate task only for independent resumption.
+One writer owns the brief and logs unless explicitly delegated. Use portable paths and no secrets. Hand off only the open issue (including its scope and next action), a pointer to the current source of truth, and the last verified result (artifact or check and remaining gap). Omit history, including what was discarded or left out. The receiver returns evidence and gaps to the writer. Create a separate task only for independent resumption.
 
 Proceed with reversible stated assumptions when context is missing; ask before changing authority or making a hard-to-reverse commitment.
 
