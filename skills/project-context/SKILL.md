@@ -34,22 +34,22 @@ docs/
 
 ## Task Identity and Shared Ownership
 
-- Reuse a task or session only when the unresolved goal, write scope, and expected output still match. When purpose or completion criteria change, pass the smallest resumable handoff into a new task; keep the active writer unique.
+- Continue the same task through corrections and phase changes. Start a separate task only for an independently resumable goal. Keep one active writer.
 - Before concurrent repository writes, establish checkout, branch, index, and commit ownership. A clean starting status does not establish exclusive access. Use isolated worktrees/checkouts or serialize shared index and commit operations, and check the staged scope before committing.
 - Changes contributing to the same product release candidate share one integration owner and canonical candidate identity. Reconcile their source revisions and evidence there before promotion; task-local progress alone does not establish a separate candidate.
-- When multiple tasks, owners, or phases depend on an interpretation that changes implementation or acceptance, assign one current canonical owner. Prefer an existing code, API, config, test, or project-document owner. Otherwise use a purpose-named task-root contract for task-specific meaning or `docs/reference/**` for reusable meaning.
+- Give shared interpretations one canonical owner. Use adopted requirements for intent, code and config for implementation, and check results for what was verified. If no owner exists, use the task root for task-specific agreements or `docs/reference/**` for reusable ones.
 - Consumers point to that owner and keep only task-specific state, deviations, and next action. Do not mirror the same open work across brief, backlog, working notes, and logs.
 
 ## Operation and Validation
 
-On entry or resumption, start from the brief if present. Check the latest user correction and relevant canonical source before inferring rules from history. Refresh only missing, changed, or time-sensitive evidence. Close only the selected goal when verified; adjacent work stays a candidate unless approved.
+Start from the brief, current source, and user corrections. Apply corrections to the decisions they change. Refresh missing, changed, or time-sensitive evidence. Close only the verified goal.
 
-Reuse the matching unfinished task or create a dated task with the core files; skip creating a new task only for a small, low-judgment change finished immediately. Add optional surfaces only for a distinct owner or reader action.
+Reuse the matching task. For new sustained work, create the dated core files. Add optional documents only for a distinct owner or reader action.
 
-One writer owns the brief and logs unless explicitly delegated. Use portable paths and no secrets. Hand off only the open issue (including its scope and next action), a pointer to the current source of truth, and the last verified result (artifact or check and remaining gap). Omit history, including what was discarded or left out. The receiver returns evidence and gaps to the writer. Create a separate task only for independent resumption.
+One writer maintains the brief and logs unless delegated. Use portable paths and no secrets. Hand off the open goal, current constraints and exclusions, source link, last verified result, gap, and next action. Omit superseded history. Return evidence and gaps to the writer.
 
-Proceed with reversible stated assumptions when context is missing; ask before changing authority or making a hard-to-reverse commitment.
+Make reversible assumptions only within delegated implementation choices. Ask only when scope, authority, or a hard-to-reverse commitment needs a new decision.
 
 Use the bundled log helper and runtime-shape checker; their scripts own exact mechanics. For routine completion or handoff, run the skill-relative `scripts/check_runtime_shape.py --task-root docs/tasks/yyyy/mm-dd/<task-slug>`; the task path is relative to the detected repo or explicit `--repo-root`. Omit `--task-root` for a repository-wide audit or migration check. The checker covers required shape, latest log blocks, portable paths, and secret-like markers, not ownership, semantic quality, full history, or migration correctness.
 
-When an approved change or correction affects a shared rule, rewrite or remove it at its owner. Preserve unaffected decisions and ship related implementation and reference edits together. Keep proposals out of the rule. Before handoff, verify the pointers resolve without consulting task history.
+Update approved shared rules at their owner with the affected implementation and references. Preserve unaffected decisions. Verify links without relying on task history.
